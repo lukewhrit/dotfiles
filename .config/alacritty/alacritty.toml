@@ -1,0 +1,6 @@
+[window]
+opacity=0.8
+
+[terminal]
+[terminal.shell]
+program = "/bin/zsh"

@@ -1,0 +1,14 @@
+/* colors-waybar.css
+ * A soft, muted palette inspired by the wallpaper (blue sky, wheat field, pastel whites).
+ */
+
+@define-color background    rgba(20, 22, 27, 0.55);   /* Semi-transparent dark panel */
+@define-color foreground    #e5e9f0;                  /* Soft white text */
+
+@define-color color9        #e5e9f0;  /* Light sky blue (launcher, active icons) */
+@define-color color10       #e5e9f0;  /* Aqua green (CPU, Spotify, notifications) */
+@define-color color11       #e5e9f0;  /* Soft wheat-gold (workspaces, idle, USB, power menu) */
+@define-color color12       #e5e9f0;  /* Muted grey-blue (language, disk, bluetooth) */
+@define-color color13       #e5e9f0;  /* Soft coral (mic, backlight, battery, network) */
+@define-color color14       #e5e9f0;  /* Very light grey-blue (brightness, wallpaper, swaync) */
+@define-color color15       #e5e9f0;  /* Warm red (battery states) */
