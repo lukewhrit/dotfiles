@@ -1,7 +1,7 @@
 # Port of Oh My Zsh theme "avit" to Starship.
 # ======
 # 
-# Supports: Java, Node.JS, PHP, Go, Crystal, Python, Ruby, and Rust modules
+# Supports: Java, Node.JS, PHP, Go, Crystal, Python, and Rust modules
 # Other modules include: Directory, and Git Branch/Commit/State/Status
 
 add_newline = false

@@ -39,6 +39,15 @@ done
 
 mkdir -p "$HOME/.cache/zsh"
 
+# iTerm2: load the dotfiles profile and make it the default
+if [[ "$(uname)" == "Darwin" ]]; then
+  dyn="$HOME/Library/Application Support/iTerm2/DynamicProfiles"
+  mkdir -p "$dyn"
+  ln -sf "$DOTFILES/iterm2/profiles.json" "$dyn/dotfiles.json"
+  guid="$(sed -n 's/.*"Guid": "\(.*\)".*/\1/p' "$DOTFILES/iterm2/profiles.json")"
+  defaults write com.googlecode.iterm2 "Default Bookmark Guid" -string "$guid"
+fi
+
 # Language toolchains (safe to re-run)
 if [[ "${SKIP_TOOLCHAINS:-}" != 1 ]]; then
   if command -v asdf >/dev/null; then

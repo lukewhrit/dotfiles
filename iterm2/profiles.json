@@ -1,0 +1,17 @@
+{
+  "Profiles": [
+    {
+      "Name": "Dotfiles",
+      "Guid": "B501DCBD-88F4-4C35-88E8-347E5E68BADB",
+      "Dynamic Profile Parent Name": "Default",
+      "Normal Font": "JetBrainsMonoNFM-Regular 14",
+      "Non Ascii Font": "JetBrainsMonoNFM-Regular 14",
+      "Transparency": 0.2,
+      "Blur": true,
+      "Blur Radius": 8,
+      "Unlimited Scrollback": true,
+      "Columns": 120,
+      "Rows": 32
+    }
+  ]
+}
