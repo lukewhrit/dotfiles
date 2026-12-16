@@ -1,0 +1,17 @@
+[user]
+	name = lukewhrit
+	email = lukewhrit@pm.me
+[init]
+	defaultBranch = main
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[core]
+	excludesFile = ~/.config/git/ignore
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true

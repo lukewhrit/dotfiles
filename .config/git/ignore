@@ -1,0 +1,6 @@
+.DS_Store
+._*
+.vscode/
+.idea/
+*.swp
+.env.local

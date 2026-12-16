@@ -14,6 +14,7 @@ path=(
   /usr/local/bin
   "$HOME/.deno/bin"
   "$HOME/.cargo/bin"
+  /opt/homebrew/opt/rustup/bin
   "$HOME/Projects/go/bin"
   "/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 )

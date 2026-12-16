@@ -6,8 +6,9 @@ DOTFILES="$(cd "$(dirname "$0")" && pwd)"
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
 files=(
-  .zshrc .zshenv .zprofile .bashrc
+  .zshrc .zshenv .zprofile .bashrc .gitconfig
   .config/aliasrc
+  .config/git
   .config/starship.toml
   .config/alacritty
 )
@@ -37,3 +38,15 @@ for f in "${files[@]}"; do
 done
 
 mkdir -p "$HOME/.cache/zsh"
+
+# Language toolchains (safe to re-run)
+if [[ "${SKIP_TOOLCHAINS:-}" != 1 ]]; then
+  if command -v asdf >/dev/null; then
+    asdf plugin add nodejs 2>/dev/null || true
+    node_lts="$(asdf latest nodejs 24)"
+    asdf install nodejs "$node_lts" && asdf set -u nodejs "$node_lts"
+  fi
+  command -v rustup >/dev/null || PATH="/opt/homebrew/opt/rustup/bin:$PATH"
+  command -v rustup >/dev/null && rustup default stable
+  command -v uv >/dev/null && uv python install --default
+fi
