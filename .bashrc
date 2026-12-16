@@ -1,9 +1,9 @@
 # .bashrc
 
-eval "$($(brew --prefix)/bin/brew shellenv)"
+eval "$(/opt/homebrew/bin/brew shellenv bash)"
 
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
-alias ls='ls --color=auto'
+alias ls='ls -G'
 PS1='[\u@\h \W]\$ '

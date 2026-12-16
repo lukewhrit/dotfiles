@@ -2,8 +2,6 @@
 ##          Shell Setup         
 ## =============================
 
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-
 eval "$(starship init zsh)"
 
 autoload -Uz url-quote-magic
@@ -15,20 +13,17 @@ autoload -Uz add-zsh-hook
 ##       Setup completions      
 ## =============================
 
-fpath=(~/.comp $fpath)
+fpath=(~/.comp ${HOMEBREW_PREFIX:-/opt/homebrew}/share/zsh/site-functions $fpath)
 zmodload zsh/complist
 
-if [[ -n ${ZDOTDIR}/.zcompdump(\#qN.mh+24) ]]; then
-  compinit;
+mkdir -p ~/.cache/zsh
+autoload -Uz compinit
+# Only rebuild the completion dump once a day
+if [[ -n ~/.cache/zsh/zcompdump(#qN.mh+24) ]]; then
+  compinit -d ~/.cache/zsh/zcompdump
 else
-  compinit -C;
-fi;
-
-# asdf completions
-fpath=(${ASDF_DATA_DIR:-$HOME/.asdf}/completions $fpath)
-
-fpath=(${ASDF_DIR}/completions $fpath)
-autoload -Uz compinit && compinit
+  compinit -C -d ~/.cache/zsh/zcompdump
+fi
 
 # makefile completions
 zstyle ':completion:*:make:*:targets' call-command true
@@ -58,9 +53,6 @@ zpm load \
 
 # Load fzf
 source <(fzf --zsh)
-
-# Load zsh completions
-fpath=(${ZDOTDIR:-$HOME/.config/zsh}/plugins/zsh-completions/src $fpath)
 
 ## =============================
 ##          Keybindings         
@@ -117,8 +109,9 @@ zstyle ':completion:*' use-cache on
 zstyle ':completion:*' cache-path ~/.cache/zsh
 
 HISTFILE=~/.cache/zsh/zhistory
-HISTSIZE=1000
-SAVEHIST=500
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE
 
 WORDCHARS=${WORDCHARS//\/[&.;]} # Don't consider certain characters part of the word
 
@@ -127,9 +120,6 @@ WORDCHARS=${WORDCHARS//\/[&.;]} # Don't consider certain characters part of the 
 ## =============================
 
 source "${HOME}/.zshenv"
-
-# Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
-export PATH="$PATH:$HOME/.rvm/bin"
 
 # pnpm
 export PNPM_HOME="${HOME}/.local/share/pnpm"

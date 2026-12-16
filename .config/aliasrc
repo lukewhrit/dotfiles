@@ -22,13 +22,12 @@ alias \
 # Common Options
 alias \
 	mkdir="/bin/mkdir -p" \
-	df="df -h" \
-	free="free -m"
+	df="df -h"
 
 # Git-related aliases
 alias \
 	czc="git add . && cz commit && git push" \
-	yac="yadm commit -am "$(date +%s)" && yadm push" \
+	dotsync='git -C ~/.dotfiles commit -am "$(date +%s)" && git -C ~/.dotfiles push' \
 	czi="commitizen init cz-conventional-changelog --yarn --dev --exact"
 
 # Program Shortcuts
@@ -37,18 +36,13 @@ alias \
 	vim="nvim" \
 	nv="nvim" \
 	vi="nvim" \
-	python="python3" \
-	code="code-oss"
+	python="python3"
 
 # Command Safety
 alias \
 	mv="mv -i" \
 	rm="rm -i" \
 	cp="cp -i"
-
-# PostgreSQL
-alias \
-	newpsqluser="sudo -u postgres createuser --interactive --pwprompt"
 
 # Miscellaneous
 alias \
